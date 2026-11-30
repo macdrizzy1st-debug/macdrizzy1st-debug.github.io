@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender a Ler</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1faa59">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#fff6e0;--card:#fff;--ink:#2b2b3a;--a:#ff7a59;--b:#3a9bff;--ok:#2fb870;--bad:#e5484d;--soft:#ffe3a8}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1b2e;--card:#2a2745;--ink:#f4f1ff;--soft:#3d3766}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:12px;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h1{font-size:1.3rem;margin:0}
+.stars{background:var(--soft);padding:6px 12px;border-radius:20px;font-weight:bold}
+button{font:inherit;color:inherit;border:0;border-radius:18px;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer;padding:12px}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.list button{display:block;width:100%;margin-bottom:10px;padding:16px;font-size:1.05rem;text-align:left;color:#fff}
+.list .lock{background:var(--soft);color:var(--ink)}
+.c1{background:var(--a);color:#fff}.c2{background:var(--b);color:#fff}.c3{background:var(--ok);color:#fff}.c4{background:#a66bff;color:#fff}
+.back{background:var(--soft)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:bold}
+.panel{background:var(--card);border-radius:22px;padding:16px;text-align:center;margin:10px 0}
+.big{font-size:3.4rem;line-height:1.2}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.row button{font-size:1.8rem;min-width:64px;font-weight:bold}
+.strip{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0}
+.cell{width:40px;height:44px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.3rem}
+.cell.gap{border:3px dashed var(--b);background:transparent}
+.cell.nx{border-color:var(--a)}
+.cell.fill{background:var(--ok);color:#fff;border:0}
+.slot{display:inline-block;min-width:70px;min-height:60px;border:3px dashed var(--b);border-radius:14px;margin:4px;font-size:2rem;font-weight:bold;line-height:56px}
+.msg{min-height:1.6em;font-weight:bold;font-size:1.2rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.ws{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:380px;margin:10px auto}
+.ws button{aspect-ratio:1;font-size:1.5rem;font-weight:bold;padding:0}
+.ws .sel{background:var(--b);color:#fff}.ws .fd{background:var(--ok);color:#fff}
+.clue{display:inline-block;margin:4px 8px;font-size:1.2rem}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.capa{min-height:calc(100vh - 24px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:8px 0}
+.lt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lt button{width:66px;padding:8px 0;font-size:1.9rem;font-weight:bold;line-height:1.1;animation:fl 3s ease-in-out infinite}
+.lt button span{display:block;font-size:2.1rem}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.tt{font-size:6.5rem;font-weight:900;letter-spacing:6px;margin:0;line-height:1}
+.tt b:first-child{color:var(--a)}.tt b:last-child{color:var(--b)}
+.sub{font-size:1.5rem;font-weight:bold;margin-top:6px}
+.cr{font-size:.95rem;opacity:.8}
+/* Cores da capa: verde, amarelo e vermelho */
+.capa{background:linear-gradient(160deg,#1faa59 0%,#ffd93b 55%,#ff5a4f 100%);border-radius:26px;padding:18px 12px;color:#1d2b1f}
+.tt{text-shadow:0 5px 0 rgba(0,0,0,.25)}
+.tt b:first-child{color:#fff}
+.tt b:last-child{color:#d62828}
+.sub{color:#1d2b1f}
+.cr{color:#1d2b1f;opacity:1;font-weight:bold}
+.lt button:nth-child(3n+1){background:#fff176;color:#1b5e20}
+.lt button:nth-child(3n+2){background:#fff;color:#c62828}
+.lt button:nth-child(3n){background:#2e7d32;color:#fff}
+.capa .c3{background:#d62828;color:#fff;box-shadow:0 4px 0 #8f1b1b}
+/* Fundo colorido do menu e dos desafios */
+html{background:linear-gradient(180deg,#87c95f 0%,#c7bb70 55%,#da9485 100%) fixed;min-height:100%}
+body{background:transparent;color:#142716;min-height:100vh}
+button{color:var(--ink)}
+.panel{color:var(--ink)}
+.back{background:#d1a84e;color:#1c4923}
+.stars{background:#b96767;color:#1d2b1f}
+.list .lock{background:#c7c750;color:#36361d}
+</style>
+</head>
+<body>
+<header><h1>📖 Aprender a Ler</h1><div class="stars">⭐ <span id="st">0</span></div></header>
+<main id="app"></main>
+<script>
+var AL="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),AB=AL.map(function(l){return l.toLowerCase()});
+var VO="aeiou".split(""),SG=[["b","c","d"],["f","g","l"],["m","n","p"],["r","s","t","v"]];
+// Palavras: [palavra, imagem, [sílabas]] — acrescenta as tuas
+var W=[["casa","🏠",["ca","sa"]],["bola","⚽",["bo","la"]],["gato","🐱",["ga","to"]],["pato","🦆",["pa","to"]],["sapo","🐸",["sa","po"]],["vaca","🐮",["va","ca"]],["bota","👢",["bo","ta"]],["uva","🍇",["u","va"]],["rato","🐭",["ra","to"]],["pera","🍐",["pe","ra"]],["lua","🌙",["lu","a"]],["dado","🎲",["da","do"]],["fada","🧚",["fa","da"]],["pipa","🪁",["pi","pa"]],["bolo","🎂",["bo","lo"]],["mapa","🗺️",["ma","pa"]],["lobo","🐺",["lo","bo"]],["nave","🚀",["na","ve"]],["sino","🔔",["si","no"]],["vela","🕯️",["ve","la"]],["copo","🥛",["co","po"]],["lata","🥫",["la","ta"]],["rosa","🌹",["ro","sa"]],["dedo","👆",["de","do"]],["moto","🏍️",["mo","to"]],["luva","🧤",["lu","va"]]];
+// Palavras que começam por vogal
+var VW=[["uva","🍇"],["ovo","🥚"],["ilha","🏝️"],["abelha","🐝"],["anel","💍"],["urso","🐻"],["olho","👁️"],["igreja","⛪"]];
+var P=[{t:"Ordenar o alfabeto",e:"🔤",f:f1,n:1},{t:"Letras que faltam",e:"🕳️",f:f2,n:3},{t:"Conhecer as vogais",e:"🅰️",f:fv,n:5},{t:"Vogal inicial",e:"🍇",f:fvi,n:5},
+{t:"Sílabas B C D",e:"🧩",f:fs,n:6,gi:0},{t:"Sílabas F G L",e:"🧩",f:fs,n:6,gi:1},{t:"Sílabas M N P",e:"🧩",f:fs,n:6,gi:2},{t:"Sílabas R S T V",e:"🧩",f:fs,n:6,gi:3},
+{t:"Sílaba inicial",e:"🎯",f:fi,n:5},{t:"Formar palavras",e:"🏗️",f:f4,n:5},{t:"Palavra e imagem",e:"🖼️",f:f5,n:5},{t:"Ouvir a palavra",e:"👂",f:fh,n:5},{t:"Falta uma letra",e:"✏️",f:f6,n:5},{t:"Caça-palavras",e:"🔎",f:f7,n:2}];
+var app=$("app"),st=0,un=load(),cur=0,rd=0,lk=false,p1=0,gp=[],k2=0,tg="",cw=null,pos=[],g=[],tw=[],sel=[],fd=[],fc=[];
+function $(i){return document.getElementById(i)}
+function R(a){return a[Math.floor(Math.random()*a.length)]}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function E(w){return W.filter(function(x){return x[0]==w})[0][1]}
+function load(){try{return +localStorage.getItem("aler_un")||0}catch(e){return 0}}
+function save(){try{localStorage.setItem("aler_un",un)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-PT";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function win(m){st++;$("st").textContent=st;var x=$("msg");if(x){x.className="msg ok";x.textContent="🎉 "+(m||"Muito bem!")}say(m||"Muito bem!")}
+function bad(){var x=$("msg");if(x){x.className="msg bad";x.textContent="Tenta outra vez"}say("Tenta outra vez");var p=document.querySelector(".panel");p.classList.add("shake");setTimeout(function(){p.classList.remove("shake")},400)}
+function ok(m){if(lk)return;lk=true;win(m);rd++;setTimeout(next,1500)}
+function bar(){return '<div class="bar"><button class="back" onclick="menu()">⬅ Menu</button><span>Fase '+(cur+1)+' · '+Math.min(rd+1,P[cur].n)+'/'+P[cur].n+'</span></div>'}
+function menu(){app.innerHTML='<div class="list">'+P.map(function(p,i){var l=i>un;return '<button class="'+(l?'lock':'c'+(i%4+1))+'" '+(l?'disabled':'onclick="go('+i+')"')+'>'+(l?'🔒':p.e)+' Fase '+(i+1)+': '+p.t+(i<un?' ✅':'')+'</button>'}).join("")+'</div><button class="back" onclick="un=P.length;save();menu()">🔓 Abrir todas as fases</button>'}
+function go(i){cur=i;rd=0;if(P[i].gi!==undefined)intro();else next()}
+function next(){lk=false;if(rd>=P[cur].n)fim();else P[cur].f()}
+function fim(){un=Math.max(un,cur+1);save();var n=cur+1<P.length;
+app.innerHTML='<div class="panel"><div class="big">🏆</div><h2>Fase '+(cur+1)+' concluída!</h2><div class="row">'+(n?'<button class="c3" onclick="go('+(cur+1)+')">Próxima fase ➡</button>':'<div>Terminaste todas as fases! 🎉</div>')+'<button onclick="menu()">Menu</button></div></div>';say("Parabéns! Fase concluída")}
+// Pergunta genérica de escolha: html, opções, classe, função de rótulo
+function Q(h,o,c,l){app.innerHTML=bar()+'<div class="panel">'+h+'<div class="msg" id="msg"></div><div class="row">'+sh(o).map(function(x){return '<button class="'+c+'" data-v="'+x+'" onclick="A(this)">'+(l?l(x):x)+'</button>'}).join("")+'</div></div>'}
+function A(b){if(lk)return;if(b.dataset.v==tg){var h=$("hole");if(h){h.textContent=tg.toUpperCase();h.className="cell fill"}ok(tg)}else bad()}
+var SP='<button class="c2 big" onclick="say(tg)">🔊</button>';
+
+// 1 — ordenar o alfabeto
+function f1(){p1=0;app.innerHTML=bar()+'<div class="panel"><div>Põe as letras por ordem, de A a Z</div><div class="msg" id="msg"></div><div class="strip" id="sp">'+AL.map(function(){return '<div class="cell"></div>'}).join("")+'</div><div class="row">'+sh(AL).map(function(l){return '<button onclick="x1(this,\''+l+'\')">'+l+'</button>'}).join("")+'</div></div>';h1()}
+function h1(){var c=document.querySelectorAll("#sp .cell");if(c[p1])c[p1].classList.add("nx")}
+function x1(b,l){if(lk)return;if(l==AL[p1]){var c=document.querySelectorAll("#sp .cell")[p1];c.textContent=l;c.className="cell fill";b.style.visibility="hidden";say(l);p1++;if(p1==26)ok("Alfabeto completo!");else h1()}else bad()}
+// 2 — letras que faltam
+function f2(){var n=[3,5,8][rd]||8,s=[];while(s.length<n){var i=Math.floor(Math.random()*26);if(s.indexOf(i)<0)s.push(i)}
+s.sort(function(a,b){return a-b});gp=s;k2=0;
+app.innerHTML=bar()+'<div class="panel"><div>Que letras faltam?</div><div class="msg" id="msg"></div><div class="strip">'+AL.map(function(l,i){return s.indexOf(i)<0?'<div class="cell">'+l+'</div>':'<div class="cell gap" id="g'+i+'"></div>'}).join("")+'</div><div class="row">'+sh(s).map(function(i){return '<button onclick="x2(this,'+i+')">'+AL[i]+'</button>'}).join("")+'</div></div>';m2()}
+function m2(){$("g"+gp[k2]).classList.add("nx")}
+function x2(b,i){if(lk)return;if(i==gp[k2]){var c=$("g"+i);c.textContent=AL[i];c.className="cell fill";b.style.visibility="hidden";say(AL[i]);k2++;if(k2==gp.length)ok("Muito bem!");else m2()}else bad()}
+// 3 — conhecer as vogais
+function fv(){tg=R(VO);var o=[tg];while(o.length<3){var x=R(VO);if(o.indexOf(x)<0)o.push(x)}Q('<div>Ouve e escolhe a vogal</div>'+SP,o,"c1",function(x){return x.toUpperCase()+" "+x});say(tg)}
+// 4 — vogal inicial
+function fvi(){var c=R(VW);tg=c[0][0];Q('<div class="big">'+c[1]+'</div><div>Com que vogal começa?</div>',VO,"c4",function(x){return x.toUpperCase()});say(c[0])}
+// 5-8 — sílabas (tabela + exercícios)
+function intro(){var G=SG[P[cur].gi];app.innerHTML=bar()+'<div class="panel"><div>Toca para ouvir cada sílaba</div>'+G.map(function(c){return '<div class="row">'+VO.map(function(v){return '<button class="c2" onclick="say(\''+c+v+'\')">'+c+v+'</button>'}).join("")+'</div>'}).join("")+'<button class="c3" onclick="next()">Vamos jogar ➡</button></div>'}
+function fs(){var G=SG[P[cur].gi],c=R(G),v=R(VO),s=c+v;
+if(rd%2==0){tg=s;var o=[s];while(o.length<3){var x=Math.random()<.5?c+R(VO):R(G)+v;if(o.indexOf(x)<0)o.push(x)}Q('<div>Ouve e escolhe a sílaba</div>'+SP,o,"c1")}
+else{tg=v;Q('<div>Que vogal falta?</div><button class="c2 big" onclick="say(\''+s+'\')">🔊</button><div class="big">'+c+'_</div>',VO,"c4")}
+say(s)}
+// 9 — sílaba inicial
+function fi(){var c=R(W),o=[c[2][0]];sh(W).forEach(function(x){if(o.length<3&&o.indexOf(x[2][0])<0)o.push(x[2][0])});tg=c[2][0];Q('<div class="big">'+c[1]+'</div><div>Com que sílaba começa?</div>',o,"c1");say(c[0])}
+// 10 — formar palavras
+function f4(w){cw=Array.isArray(w)?w:R(W);pos=[];var ch=sh(cw[2].concat(sh(W).slice(0,2).map(function(x){return x[2][0]})));
+app.innerHTML=bar()+'<div class="panel"><div class="big">'+cw[1]+'</div><div>Forma a palavra</div><div>'+cw[2].map(function(){return '<span class="slot"></span>'}).join("")+'</div><div class="msg" id="msg"></div><div class="row">'+ch.map(function(s,i){return '<button class="c2" id="c'+i+'" onclick="x4('+i+',\''+s+'\')">'+s+'</button>'}).join("")+'</div></div>'}
+function x4(i,s){if(lk||pos.length>=cw[2].length)return;pos.push(s);$("c"+i).style.visibility="hidden";say(s);document.querySelectorAll(".slot")[pos.length-1].textContent=s;
+if(pos.length==cw[2].length){if(pos.join("")==cw[0])ok(cw[0]);else{bad();setTimeout(function(){f4(cw)},900)}}}
+// 11 — palavra e imagem
+function f5(){var c=R(W);tg=c[0];var o=[tg].concat(sh(W.filter(function(x){return x!=c})).slice(0,2).map(function(x){return x[0]}));Q('<div class="big">'+c[1]+'</div><div>Qual é a palavra?</div>',o,"c3");say("Qual é a palavra?")}
+// 12 — ouvir a palavra
+function fh(){var c=R(W);tg=c[0];var o=[tg].concat(sh(W.filter(function(x){return x!=c})).slice(0,2).map(function(x){return x[0]}));Q('<div>Ouve e escolhe a imagem</div>'+SP,o,"c3",function(w){return '<span class="big">'+E(w)+'</span>'});say(tg)}
+// 13 — falta uma letra
+function f6(){var c=R(W),w=c[0],i=Math.floor(Math.random()*w.length),o=[w[i]];tg=w[i];
+while(o.length<4){var x=R(AB);if(o.indexOf(x)<0)o.push(x)}
+Q('<div class="big">'+c[1]+'</div><div>Que letra falta?</div><div class="strip">'+w.split("").map(function(l,j){return j==i?'<div class="cell gap" id="hole"></div>':'<div class="cell">'+l.toUpperCase()+'</div>'}).join("")+'</div>',o,"c4",function(l){return l.toUpperCase()});say(w)}
+// 14 — caça-palavras
+function f7(){tw=sh(W).slice(0,3);sel=[];fd=[];fc=[];var t,good;
+do{t=Array(36).fill("");good=true;
+tw.forEach(function(w){if(!good)return;var d=false;
+for(var k=0;k<80&&!d;k++){var v=Math.random()<.5,L=w[0].length,r=Math.floor(Math.random()*(v?7-L:6)),c=Math.floor(Math.random()*(v?6:7-L)),ix=[];
+for(var i=0;i<L;i++)ix.push((r+(v?i:0))*6+c+(v?0:i));
+if(ix.every(function(x,i){return !t[x]||t[x]==w[0][i]})){ix.forEach(function(x,i){t[x]=w[0][i]});d=true}}
+good=d})}while(!good);
+g=t.map(function(x){return x||R(AB)});dr()}
+function dr(){app.innerHTML=bar()+'<div class="panel"><div>Encontra as palavras. Toca nas letras pela ordem.</div><div>'+tw.map(function(w){return '<span class="clue">'+w[1]+' '+(fd.indexOf(w[0])>=0?'<b>'+w[0]+'</b>':w[0].replace(/./g,"_ ").trim())+'</span>'}).join("")+'</div><div class="msg" id="msg"></div></div><div class="ws">'+g.map(function(x,i){var f=fc.indexOf(i)>=0?"fd":sel.indexOf(i)>=0?"sel":"";return '<button class="'+f+'" onclick="cc('+i+')">'+x.toUpperCase()+'</button>'}).join("")+'</div><div class="row"><button onclick="sel=[];dr()">🧹 Limpar</button></div>'}
+function cc(i){if(lk||fc.indexOf(i)>=0)return;var p=sel.indexOf(i);if(p>=0)sel.splice(p,1);else sel.push(i);say(g[i]);
+var s=sel.map(function(x){return g[x]}).join(""),m=tw.filter(function(w){return w[0]==s&&fd.indexOf(w[0])<0})[0];
+if(m){fd.push(m[0]);fc=fc.concat(sel);sel=[];dr();if(fd.length==tw.length)ok("Encontraste todas!");else win(m[0]);return}
+dr()}
+// Capa do jogo
+function capa(){
+document.querySelector("header").style.display="none";
+var C=[["A","🐝"],["B","⚽"],["C","🏠"],["E","🐘"],["L","🌙"],["M","🍎"],["S","☀️"],["U","🍇"]];
+app.innerHTML='<div class="capa"><div class="lt">'+C.map(function(c,i){return '<button style="animation-delay:'+(i*.3)+'s" onclick="say(\''+c[0]+'\')">'+c[0]+'<span>'+c[1]+'</span></button>'}).join("")+'</div>'
++'<div><h1 class="tt"><b>A</b><b>L</b></h1><div class="sub">Aprenda a Ler</div><br><button class="c3 big" style="font-size:1.8rem;padding:14px 36px" onclick="iniciar()">▶ Jogar</button></div>'
++'<div class="cr">Criado por <b>macdrizzy1st</b></div></div>'}
+function iniciar(){document.querySelector("header").style.display="";say("Aprenda a ler");menu()}
+capa();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script>
+</body>
+</html>
