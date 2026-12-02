@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.macdrizzy.al",
+        "sha256_cert_fingerprints": ["A0:9E:35:D0:BB:A7:B0:4C:92:0D:9E:68:22:7E:64:2A:F3:1D:49:03:BC:E1:0F:C5:F4:A5:08:45:EC:FD:EE:4F"]
+      }
+    }]
